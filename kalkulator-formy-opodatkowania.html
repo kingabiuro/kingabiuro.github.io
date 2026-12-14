@@ -331,7 +331,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(12,42,38,0.9
     <div class="calc-panel" id="panel-liniowy">
       <div class="calc-box">
         <h3>Podatek liniowy — 19%</h3>
-        <p class="desc">Stała stawka 19%. Składka zdrowotna 4,9% dochodu (min. 445,50 zł). Możliwość odliczenia zdrowotnej jako kosztu (do 11 600 zł/rok).</p>
+        <p class="desc">Stała stawka 19%. Składka zdrowotna 4,9% dochodu (min. 445,50 zł). Możliwość odliczenia zdrowotnej jako kosztu (do 15 100 zł/rok).</p>
         <div class="form-row">
           <div class="form-group"><label>Przychód miesięczny (zł)</label><input type="number" id="l-przychod" placeholder="np. 15000" min="0"></div>
           <div class="form-group"><label>Koszty uzyskania przychodu (zł)</label><input type="number" id="l-koszty" placeholder="np. 3000" min="0" value="0"></div>
@@ -509,7 +509,7 @@ function obliczLiniowy(){
   var podstZdr=Math.max(0,dochod-z.razem_z_chor);
   var zdrowotna=Math.max(445.50,podstZdr*0.049);
   var podst=podstZdr;
-  var odlicz=Math.min(zdrowotna,966.67);
+  var odlicz=Math.min(zdrowotna,15100/12);
   var podst_pit=Math.max(0,podst-odlicz);
   var pit=podst_pit*0.19;
   var netto=przychod-spoleczne-zdrowotna-pit;
